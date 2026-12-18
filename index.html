@@ -118,7 +118,6 @@ body{
 }
 .badge.point{background:var(--red-light); color:var(--red);}
 .badge.nopoint{background:var(--line-soft); color:var(--muted);}
-.badge.extra{background:var(--amber-light); color:var(--amber);}
 .fine-remark{
   margin-top:12px; background:var(--amber-light); color:#8a5a00;
   border-radius:10px; padding:12px 14px; font-size:15px; line-height:1.7; white-space:pre-line;
@@ -431,9 +430,7 @@ function render(rows, rawName){
   list.innerHTML = sorted.map(function(f){
     var pts = String(f['有否扣分']||'无').trim();
     var hasPts = pts !== '无' && pts !== '';
-    var pay = Number(f['支出']) || 0;
     var fine = Number(f['罚款金额']) || 0;
-    var payDiff = pay !== fine;
     return '' +
       '<div class="fine-card">' +
         '<div class="fine-top">' +
@@ -445,7 +442,6 @@ function render(rows, rawName){
           '<span><b>' + esc(f['车牌']) + '</b></span>' +
           '<span>' + esc(f['对应交警队']) + '</span>' +
           '<span class="badge ' + (hasPts ? 'point' : 'nopoint') + '">' + (hasPts ? ('扣' + esc(pts)) : '不扣分') + '</span>' +
-          (payDiff ? '<span class="badge extra">支出 ¥' + fmtMoney(pay) + '</span>' : '') +
         '</div>' +
         (f['备注'] ? '<div class="fine-remark">' + esc(f['备注']) + '</div>' : '') +
       '</div>';
